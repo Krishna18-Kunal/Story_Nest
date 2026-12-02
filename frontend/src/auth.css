@@ -1,0 +1,742 @@
+
+/* =========================================
+   STORYNEST - PREMIUM LAMP AUTH DESIGN
+========================================= */
+
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 25% 48%, rgba(117, 63, 159, .28), transparent 42%),
+    radial-gradient(ellipse at 78% 50%, rgba(80, 43, 119, .2), transparent 48%),
+    linear-gradient(135deg, #21132f 0%, #160e23 55%, #21132e 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.auth-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    radial-gradient(circle at 12% 18%, #c99be0 1px, transparent 1.5px),
+    radial-gradient(circle at 83% 22%, #c99be0 1px, transparent 1.5px),
+    radial-gradient(circle at 68% 80%, #c99be0 1px, transparent 1.5px);
+  background-size: 180px 180px, 230px 230px, 270px 270px;
+}
+
+.lamp-auth-close {
+  position: fixed;
+  top: 24px;
+  right: 28px;
+  z-index: 30;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .25s ease, transform .25s ease;
+}
+
+.lamp-auth-close:hover {
+  background: rgba(255,255,255,.18);
+  transform: rotate(90deg);
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.lamp-auth-scene {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  width: min(100%, 1160px);
+  min-height: 620px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* =========================================
+   NATURAL FULL-PAGE LIGHT
+========================================= */
+
+/* Hide the old hard-edged SVG beam */
+.lamp-beam {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* Soft light spreading from lamp towards card */
+.lamp-auth-scene::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  left: 12%;
+  top: 18%;
+  width: 95%;
+  height: 75%;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse at 28% 48%,
+      rgba(255, 221, 255, .20) 0%,
+      rgba(225, 167, 255, .14) 22%,
+      rgba(188, 116, 255, .09) 43%,
+      rgba(157, 93, 230, .035) 68%,
+      transparent 100%
+    );
+
+  filter: blur(48px);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.lamp-auth-scene.lamp-active::before {
+  opacity: 1;
+  animation: naturalLightSpread 1.4s ease both;
+}
+
+@keyframes naturalLightSpread {
+  from {
+    opacity: 0;
+    transform: scale(.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   LAMP SECTION
+========================================= */
+
+.lamp-auth-visual {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 100%;
+  min-width: 0;
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: flex-basis .8s cubic-bezier(.22,1,.36,1);
+}
+
+.lamp-caption {
+  margin-bottom: 4px;
+  color: #e8d2f2;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.7px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.caption-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: #d18be8;
+  box-shadow: 0 0 12px #dc9bff;
+}
+
+/* Lamp click area */
+
+.lamp-click-area {
+  position: relative;
+  width: 420px;
+  max-width: 100%;
+  min-height: 500px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .75s cubic-bezier(.22,1,.36,1);
+}
+
+.lamp-click-area:focus-visible {
+  outline: 2px solid #e0a6e8;
+  outline-offset: 8px;
+  border-radius: 20px;
+}
+
+.lamp-svg {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 18px 25px rgba(0,0,0,.32));
+  transition: filter .6s ease;
+}
+
+.lamp-click-area:hover .lamp-svg {
+  filter: drop-shadow(0 20px 28px rgba(0,0,0,.4));
+}
+
+/* =========================================
+   BULB GLOW
+========================================= */
+
+.bulb-halo {
+  opacity: 0;
+  transition: opacity .6s ease;
+  pointer-events: none;
+}
+
+.lamp-active .bulb-halo {
+  opacity: 1;
+}
+
+.lamp-bulb {
+  transition: filter .5s ease;
+}
+
+.lamp-active .lamp-bulb {
+  filter:
+    drop-shadow(0 0 7px #fff)
+    drop-shadow(0 0 18px #ffe4a5);
+}
+
+.lamp-active .lamp-svg {
+  filter:
+    drop-shadow(0 0 18px rgba(207,126,255,.25))
+    drop-shadow(0 18px 25px rgba(0,0,0,.3));
+}
+
+/* =========================================
+   SPARKLE
+========================================= */
+
+.lamp-sparkle {
+  position: absolute;
+  top: 34%;
+  right: 4%;
+  z-index: 4;
+  color: #f8d9ff;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 9px #e8a6ff);
+  transition: opacity .5s ease;
+}
+
+.lamp-active .lamp-sparkle {
+  opacity: 1;
+  animation: lampSparkle 2s ease-in-out infinite;
+}
+
+@keyframes lampSparkle {
+  0%, 100% {
+    transform: scale(.8) rotate(0deg);
+    opacity: .65;
+  }
+  50% {
+    transform: scale(1.2) rotate(18deg);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   LAMP INSTRUCTION
+========================================= */
+
+.lamp-instruction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  margin-top: -5px;
+  color: #e5c9ef;
+  text-align: center;
+}
+
+.lamp-instruction strong {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.lamp-instruction small {
+  color: #bba3c9;
+  font-size: 11px;
+  letter-spacing: .3px;
+}
+
+/* =========================================
+   LOGIN PANEL
+========================================= */
+
+.lamp-auth-panel {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 0;
+  width: 0;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateX(35px);
+  transition:
+    flex-basis .8s cubic-bezier(.22,1,.36,1),
+    width .8s ease,
+    max-height .8s ease,
+    opacity .5s ease,
+    transform .8s cubic-bezier(.22,1,.36,1);
+}
+
+.lamp-auth-scene.lamp-active {
+  justify-content: space-between;
+}
+
+.lamp-active .lamp-auth-visual {
+  flex: 0 0 45%;
+}
+
+.lamp-active .lamp-click-area {
+  transform: scale(.91);
+}
+
+.lamp-active .lamp-auth-panel {
+  flex: 0 0 49%;
+  width: 49%;
+  max-height: 850px;
+  opacity: 1;
+  overflow: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+  transition-delay: .08s;
+}
+
+/* =========================================
+   AUTH CARD
+========================================= */
+
+.lamp-auth-card {
+  width: 100%;
+  max-width: 470px;
+  margin: auto;
+  padding: 38px 40px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #ffffff 0%, #faf7fd 100%);
+  color: #29223c;
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.35),
+    0 0 45px rgba(188,144,224,.12);
+}
+
+.lamp-auth-heading {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.lamp-auth-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #8054aa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.4px;
+}
+
+.lamp-auth-heading h2 {
+  margin: 0 0 9px;
+  color: #29223c;
+  font-family: Manrope, sans-serif;
+  font-size: clamp(23px, 3vw, 29px);
+  font-weight: 800;
+}
+
+.lamp-auth-heading p {
+  margin: 0;
+  color: #82778f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.auth-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.auth-form label {
+  display: grid;
+  gap: 8px;
+  color: #554d69;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.auth-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #e4dceb;
+  border-radius: 11px;
+  outline: none;
+  background: #fff;
+  color: #29223c;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.auth-form input::placeholder {
+  color: #b0a7bb;
+}
+
+.auth-form input:focus {
+  border-color: #9668c4;
+  box-shadow: 0 0 0 3px rgba(150,104,196,.13);
+}
+
+/* Password */
+
+.auth-password-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.auth-password-wrap input {
+  padding-right: 65px;
+}
+
+.auth-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #8054aa;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Error */
+
+.auth-error {
+  padding: 11px 13px;
+  border: 1px solid #f2c5c5;
+  border-radius: 9px;
+  background: #fff1f1;
+  color: #b42323;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Submit button */
+
+.lamp-auth-submit {
+  width: 100%;
+  min-height: 47px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #7650a5, #9b69c7);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(119,76,165,.22);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.lamp-auth-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(119,76,165,.32);
+}
+
+.lamp-auth-submit:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   GOOGLE LOGIN
+========================================= */
+
+.lamp-auth-google {
+  margin-top: 20px;
+  display: grid;
+  justify-items: center;
+  gap: 13px;
+}
+
+.lamp-auth-divider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #a49aaf;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.lamp-auth-divider::before,
+.lamp-auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e9e2ef;
+}
+
+.lamp-auth-google > div:last-child {
+  max-width: 100%;
+}
+
+/* Login / Register switch */
+
+.auth-switch {
+  margin: 22px 0 0;
+  color: #81788f;
+  font-size: 12px;
+  text-align: center;
+}
+
+.auth-switch button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #7547a2;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.auth-switch button:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   EXISTING NAVBAR STYLES
+========================================= */
+
+.nav-auth {
+  border: 1px solid #d9c8f5;
+  background: #fff;
+  color: #6d28d9;
+  border-radius: 22px;
+  padding: 9px 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.nav-user {
+  color: #554d69;
+  font-size: .82rem;
+  font-weight: 800;
+}
+
+.owner-note {
+  padding: 14px 16px;
+  border: 1px dashed #d8ccec;
+  border-radius: 12px;
+  color: #756b88;
+  background: #fff;
+  text-align: center;
+  font-size: .88rem;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) and (min-width: 761px) {
+  .lamp-auth-scene {
+    gap: 12px;
+  }
+
+  .lamp-active .lamp-auth-visual {
+    flex-basis: 43%;
+  }
+
+  .lamp-active .lamp-auth-panel {
+    flex-basis: 54%;
+    width: 54%;
+  }
+
+  .lamp-click-area {
+    width: 360px;
+  }
+
+  .lamp-auth-card {
+    padding: 30px 25px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+  .auth-overlay {
+    align-items: flex-start;
+    padding: 65px 16px 25px;
+  }
+
+  .lamp-auth-close {
+    top: 14px;
+    right: 16px;
+  }
+
+  .lamp-auth-scene {
+    width: 100%;
+    min-height: auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 5px;
+    padding-bottom: 25px;
+  }
+
+  .lamp-auth-scene::before {
+    display: none;
+  }
+
+  .lamp-auth-visual,
+  .lamp-active .lamp-auth-visual {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 345px;
+  }
+
+  .lamp-caption {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .lamp-click-area {
+    width: 300px;
+    min-height: 330px;
+    transform: scale(.85);
+  }
+
+  .lamp-active .lamp-click-area {
+    transform: scale(.78);
+  }
+
+  .lamp-svg {
+    width: 300px;
+    max-width: 100%;
+  }
+
+  .lamp-auth-panel,
+  .lamp-active .lamp-auth-panel {
+    flex: 0 0 auto;
+    width: 100%;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transform: translateY(20px);
+  }
+
+  .lamp-active .lamp-auth-panel {
+    width: 100%;
+    max-height: 1000px;
+    opacity: 1;
+    overflow: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .lamp-auth-card {
+    max-width: 460px;
+    padding: 28px 23px;
+  }
+
+  .lamp-auth-heading {
+    margin-bottom: 18px;
+  }
+
+  .lamp-sparkle {
+    right: 10%;
+  }
+
+  .lamp-instruction {
+    margin-top: -12px;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 380px) {
+  .lamp-auth-card {
+    padding: 24px 18px;
+  }
+
+  .lamp-auth-heading h2 {
+    font-size: 23px;
+  }
+
+  .lamp-auth-visual,
+  .lamp-active .lamp-auth-visual {
+    min-height: 300px;
+  }
+
+  .lamp-click-area {
+    transform: scale(.74);
+  }
+
+  .lamp-active .lamp-click-area {
+    transform: scale(.68);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-auth-scene *,
+  .lamp-auth-scene,
+  .lamp-auth-panel,
+  .lamp-auth-visual {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+
+  .lamp-active .lamp-sparkle {
+    animation: none;
+  }
+}

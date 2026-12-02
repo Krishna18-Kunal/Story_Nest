@@ -1,0 +1,236 @@
+
+/* =================================
+   STORY NEST - PREMIUM PAGE
+================================= */
+
+.premium-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 45px 20px;
+  color: #25243a;
+}
+
+.premium-heading {
+  max-width: 1050px;
+  margin: 0 auto 35px;
+  text-align: center;
+  padding: 45px 25px;
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(135deg, #17152f, #35246b, #7544b8);
+  box-shadow: 0 15px 40px rgba(50, 30, 100, .2);
+}
+
+.premium-heading h2 {
+  font-size: clamp(28px, 5vw, 44px);
+  margin: 15px 0;
+}
+
+.premium-heading h2 span {
+  color: #ffd66b;
+}
+
+.premium-heading p {
+  color: #e6ddff;
+  line-height: 1.7;
+}
+
+.premium-layout {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 30px;
+  align-items: stretch;
+}
+
+.premium-benefits {
+  padding: 30px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #ece9f5;
+  box-shadow: 0 8px 30px rgba(0,0,0,.05);
+}
+
+.premium-benefits h3 {
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.premium-benefits ul {
+  padding-left: 22px;
+}
+
+.premium-benefits li {
+  margin: 17px 0;
+  line-height: 1.6;
+  color: #55536a;
+}
+
+.premium-plan-card {
+  padding: 32px 26px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #fff, #f5f0ff);
+  border: 2px solid #a17be8;
+  box-shadow: 0 12px 35px rgba(100, 60, 180, .13);
+  text-align: center;
+}
+
+.premium-label {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: #eee5ff;
+  color: #7042b7;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.premium-price {
+  margin: 22px 0;
+  font-size: 42px;
+  font-weight: 800;
+  color: #35246b;
+}
+
+.premium-plan-card p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.premium-buy-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6542c2, #9364e8);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.premium-buy-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(100, 60, 180, .25);
+}
+
+.premium-buy-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.premium-note {
+  display: block;
+  margin-top: 18px;
+  color: #777;
+  line-height: 1.6;
+}
+
+.premium-status,
+.premium-active {
+  max-width: 1050px;
+  margin: 25px auto;
+  padding: 28px;
+  border-radius: 18px;
+  text-align: center;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.premium-active h3 {
+  margin: 12px 0;
+  font-size: 24px;
+}
+
+.premium-check {
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+
+.premium-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+
+.premium-ai-panel,
+.premium-chat-panel {
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.premium-ai-title,
+.premium-chat-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.premium-mini-label,
+.locked-pill {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.premium-mini-label {
+  color: #7544b8;
+}
+
+.locked-pill {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #eee5ff;
+  color: #7042b7;
+}
+
+.premium-locked-box {
+  padding: 20px;
+  border-radius: 14px;
+  background: #f5f0ff;
+  text-align: center;
+}
+
+.premium-chat-icon {
+  font-size: 28px;
+}
+
+.premium-ai-answer {
+  padding: 16px;
+  margin-top: 15px;
+  border-radius: 12px;
+  background: #f5f0ff;
+  line-height: 1.7;
+}
+
+@media (max-width: 750px) {
+  .premium-page {
+    padding: 25px 14px;
+  }
+
+  .premium-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .premium-heading {
+    padding: 35px 18px;
+  }
+
+  .premium-benefits,
+  .premium-plan-card {
+    padding: 24px 18px;
+  }
+
+  .premium-price {
+    font-size: 35px;
+  }
+}
