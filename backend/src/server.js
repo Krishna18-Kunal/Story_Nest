@@ -16,18 +16,35 @@ const aiRouter = require('./routes/ai');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
+// Render runs behind a proxy. Trust its proxy headers for HTTPS requests.
+app.set('trust proxy', 1);
+
+// Allowed frontend origins.
+const allowedOrigins = (
+  process.env.CLIENT_ORIGIN ||
+  'http://localhost:5173'
+)
   .split(',')
-  .map(x => x.trim())
+  .map(origin => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
+// CORS configuration: credentials are required for cookie authentication.
 app.use(cors({
-  origin(origin, cb) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      return cb(null, true);
+  origin(origin, callback) {
+    // Allow requests without an Origin header (for example, server health checks).
+    if (!origin) {
+      return callback(null, true);
     }
 
-    return cb(new Error(`CORS blocked origin: ${origin}`));
+    const normalizedOrigin = origin.replace(/\/+$/, '');
+
+    if (allowedOrigins.includes(normalizedOrigin)) {
+      return callback(null, true);
+    }
+
+    return callback(
+      new Error(`CORS blocked origin: ${origin}`)
+    );
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
@@ -39,19 +56,25 @@ app.use(cors({
 }));
 
 // Razorpay webhook must receive the original raw body.
+// Keep this before express.json().
 app.use(
   '/premium/webhook',
   express.raw({ type: 'application/json' })
 );
 
+// Parse incoming request bodies and cookies.
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
 
+// Additional origin check for state-changing requests.
 app.use((req, res, next) => {
+  const methodsToCheck = ['POST', 'PUT', 'PATCH', 'DELETE'];
+  const origin = req.headers.origin;
+
   if (
-    ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) &&
-    req.headers.origin &&
-    !allowedOrigins.includes(req.headers.origin)
+    methodsToCheck.includes(req.method) &&
+    origin &&
+    !allowedOrigins.includes(origin.replace(/\/+$/, ''))
   ) {
     return res.status(403).json({
       success: false,
@@ -89,7 +112,7 @@ app.get('/health', (req, res) => {
   });
 });
 
-// Existing and new routes
+// Application routes
 app.use('/auth', authRouter);
 app.use('/posts', postsRouter);
 app.use('/reviews', reviewsRouter);
@@ -134,7 +157,7 @@ app.use((err, req, res, next) => {
 // Start server
 async function start() {
   if (!process.env.MONGO_URI) {
-    console.error('MONGO_URI is missing. Configure backend/.env');
+    console.error('MONGO_URI is missing. Configure backend environment variables.');
     process.exit(1);
   }
 
@@ -151,10 +174,10 @@ async function start() {
     console.log('MongoDB Atlas connected successfully');
 
     app.listen(PORT, '0.0.0.0', () => {
-      console.log(`Story Nest API running at http://localhost:${PORT}`);
+      console.log(`Story Nest API running on port ${PORT}`);
     });
-  } catch (e) {
-    console.error('MongoDB connection failed:', e.message);
+  } catch (error) {
+    console.error('MongoDB connection failed:', error.message);
     process.exit(1);
   }
 }
