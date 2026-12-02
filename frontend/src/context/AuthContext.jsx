@@ -1,5 +1,12 @@
 
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState
+} from 'react';
+
 import { apiRequest } from '../services/api';
 
 const AuthContext = createContext(null);
@@ -8,50 +15,91 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  // Restore the existing login session after page refresh.
   useEffect(() => {
-    apiRequest('/auth/me')
-      .then(r => setUser(r.user))
-      .catch(() => setUser(null))
-      .finally(() => setLoading(false));
+    let active = true;
+
+    async function restoreSession() {
+      try {
+        const response = await apiRequest('/auth/me');
+
+        if (active) {
+          setUser(response.user || null);
+        }
+      } catch (error) {
+        if (active) {
+          setUser(null);
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    restoreSession();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   const value = useMemo(() => ({
     user,
     loading,
 
+    // Email and password login
     async login(credentials) {
-      const r = await apiRequest('/auth/login', {
+      const response = await apiRequest('/auth/login', {
         method: 'POST',
         body: JSON.stringify(credentials)
       });
 
-      setUser(r.user);
-      return r;
+      setUser(response.user || null);
+      return response;
     },
 
+    // New account registration
     async register(details) {
-      const r = await apiRequest('/auth/register', {
+      const response = await apiRequest('/auth/register', {
         method: 'POST',
         body: JSON.stringify(details)
       });
 
-      setUser(r.user);
-      return r;
+      setUser(response.user || null);
+      return response;
     },
 
+    // Google login
     async googleLogin(credential) {
-      const r = await apiRequest('/auth/google', {
+      const response = await apiRequest('/auth/google', {
         method: 'POST',
         body: JSON.stringify({ credential })
       });
 
-      setUser(r.user);
-      return r;
+      setUser(response.user || null);
+      return response;
     },
 
+    // Logout and clear the server-side cookie.
     async logout() {
-      await apiRequest('/auth/logout', { method: 'POST' });
+      await apiRequest('/auth/logout', {
+        method: 'POST'
+      });
+
       setUser(null);
+    },
+
+    // Refresh the current user manually when needed.
+    async refreshUser() {
+      try {
+        const response = await apiRequest('/auth/me');
+        setUser(response.user || null);
+        return response.user;
+      } catch (error) {
+        setUser(null);
+        return null;
+      }
     }
   }), [user, loading]);
 
