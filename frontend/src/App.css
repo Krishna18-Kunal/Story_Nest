@@ -2417,9 +2417,7 @@ footer strong {
   .sn-nav-links {
     order: 3;
     width: 100%;
-    min-width: 0;
     margin-left: 0;
-    display: flex;
     justify-content: flex-start;
     flex-wrap: wrap;
     gap: 8px;
@@ -2427,23 +2425,11 @@ footer strong {
 
   .sn-search {
     order: 2;
-    min-width: 0;
-    width: 100%;
   }
 
   .sn-nav-item,
-  .sn-premium-btn,
-  .sn-user {
-    flex: 0 1 auto;
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .sn-user {
-    display: inline-flex !important;
-    white-space: nowrap;
-    font-size: 11px;
-    padding: 8px 10px;
+  .sn-premium-btn {
+    flex: 1 1 auto;
   }
 
   .sn-theme-button {
