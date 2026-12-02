@@ -2808,3 +2808,168 @@ footer strong {
 .page > * {
   max-width: 100%;
 }
+/* =========================================
+   STORY NEST HERO ARTWORK - MOBILE FIX
+   Prevent animated cards from getting clipped
+========================================= */
+
+.creative-artwork {
+  min-width: 0;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.story-card {
+  box-sizing: border-box;
+  max-width: calc(100% - 12px);
+  will-change: transform;
+}
+
+/* Keep artwork inside the hero on tablets */
+@media (max-width: 950px) {
+  .creative-artwork {
+    min-width: 0;
+    transform: scale(0.9);
+    transform-origin: center center;
+  }
+}
+
+/* Mobile artwork */
+@media (max-width: 700px) {
+  .creative-artwork {
+    width: 100%;
+    max-width: 340px;
+    height: 285px;
+    margin: 12px auto 0;
+    transform: none;
+    transform-origin: center;
+  }
+
+  .story-card {
+    width: 132px;
+    min-height: 155px;
+    padding: 12px;
+    border-radius: 15px;
+  }
+
+  .story-card h3 {
+    font-size: 13px;
+    margin: 10px 0;
+  }
+
+  .card-life {
+    top: 105px;
+    left: 5%;
+    transform: rotate(-8deg);
+  }
+
+  .card-main {
+    top: 15px;
+    left: 27%;
+    width: 165px;
+    min-height: 205px;
+    transform: rotate(-3deg);
+  }
+
+  .card-main h2 {
+    font-size: 18px;
+  }
+
+  .card-tech {
+    top: 38px;
+    right: 4%;
+    width: 132px;
+    transform: rotate(7deg);
+  }
+
+  .open-book {
+    bottom: 8px;
+    left: 15%;
+    width: 70%;
+  }
+
+  .floating-book {
+    right: 8%;
+    width: 48px;
+    height: 48px;
+    font-size: 27px;
+  }
+
+  .paper-plane {
+    left: 10%;
+    font-size: 30px;
+  }
+
+  .floating-pen {
+    right: 5%;
+    font-size: 36px;
+  }
+
+  .sparkle-one {
+    left: 5%;
+  }
+
+  .sparkle-three {
+    right: 7%;
+  }
+
+  .art-caption {
+    right: 5%;
+    font-size: 8px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .creative-artwork {
+    width: 100%;
+    max-width: 300px;
+    height: 280px;
+    margin: 10px auto 0;
+    transform: none;
+  }
+
+  .story-card {
+    width: 118px;
+    min-height: 145px;
+    padding: 10px;
+  }
+
+  .card-life {
+    left: 3%;
+    top: 105px;
+  }
+
+  .card-main {
+    left: 25%;
+    top: 18px;
+    width: 150px;
+    min-height: 190px;
+  }
+
+  .card-tech {
+    right: 3%;
+    top: 42px;
+    width: 118px;
+  }
+
+  .card-main h2 {
+    font-size: 16px;
+  }
+
+  .story-card h3 {
+    font-size: 12px;
+  }
+
+  .open-book {
+    bottom: 5px;
+  }
+}
+
+/* Respect reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .creative-artwork *,
+  .story-card {
+    animation: none !important;
+  }
+}
