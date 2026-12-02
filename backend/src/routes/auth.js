@@ -10,13 +10,16 @@ const requireAuth = require('../middleware/auth');
 const router = express.Router();
 
 const COOKIE_NAME = 'storynest_token';
+const SESSION_DURATION = 30 * 24 * 60 * 60 * 1000;
+
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
+// Persistent cookie for Vercel frontend + Render backend.
 const cookieOptions = () => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
-  sameSite: process.env.COOKIE_SAME_SITE || 'lax',
-  maxAge: 7 * 24 * 60 * 60 * 1000,
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+  maxAge: SESSION_DURATION,
   path: '/'
 });
 
@@ -31,7 +34,7 @@ function issueSession(user, res) {
   const token = jwt.sign(
     { sub: user._id.toString() },
     process.env.JWT_SECRET,
-    { expiresIn: '7d' }
+    { expiresIn: '30d' }
   );
 
   res.cookie(COOKIE_NAME, token, cookieOptions());
@@ -173,8 +176,6 @@ router.post('/google', async (req, res, next) => {
 
     let user = await User.findOne({ googleId });
 
-    // Link an existing email account to Google when the
-    // verified Google email matches and no other Google ID is linked.
     if (!user) {
       user = await User.findOne({ email });
 
@@ -239,10 +240,9 @@ router.post('/google', async (req, res, next) => {
 
 // LOGOUT
 router.post('/logout', (req, res) => {
-  res.clearCookie(COOKIE_NAME, {
-    ...cookieOptions(),
-    maxAge: undefined
-  });
+  const { maxAge, ...clearOptions } = cookieOptions();
+
+  res.clearCookie(COOKIE_NAME, clearOptions);
 
   res.json({
     success: true,
