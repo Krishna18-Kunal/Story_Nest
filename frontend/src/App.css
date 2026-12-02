@@ -2417,7 +2417,9 @@ footer strong {
   .sn-nav-links {
     order: 3;
     width: 100%;
+    min-width: 0;
     margin-left: 0;
+    display: flex;
     justify-content: flex-start;
     flex-wrap: wrap;
     gap: 8px;
@@ -2425,18 +2427,34 @@ footer strong {
 
   .sn-search {
     order: 2;
+    min-width: 0;
+    width: 100%;
   }
 
   .sn-nav-item,
-  .sn-premium-btn {
-    flex: 1 1 auto;
+  .sn-premium-btn,
+  .sn-user {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .sn-user {
+    display: inline-flex !important;
+    white-space: nowrap;
+    font-size: 11px;
+    padding: 8px 10px;
   }
 
   .sn-theme-button {
     flex: 0 0 auto;
   }
-
-  .hero {
+    .hero {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
@@ -2447,6 +2465,8 @@ footer strong {
 
   .hero-content {
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .hero-content h1 {
@@ -2460,7 +2480,9 @@ footer strong {
   }
 
   .hero-description {
+    max-width: 100%;
     font-size: 14px;
+    overflow-wrap: anywhere;
   }
 
   .hero-stats {
@@ -2482,6 +2504,8 @@ footer strong {
     margin: 10px auto 0;
     transform: scale(0.85);
     transform-origin: top center;
+    box-sizing: border-box;
+    overflow: hidden;
   }
 }
 
@@ -2797,4 +2821,23 @@ footer strong {
 /* Premium section ko hero ki width ke barabar karo */
 .page > * {
   max-width: 100%;
+}
+/* Mobile horizontal overflow fix */
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.page {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
